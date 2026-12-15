@@ -1,0 +1,26 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "ai-dashboard-generator",
+  "version": "0.2.0",
+  "description": "MCP App interaktif untuk profiling dataset dan membangun dashboard HTML melalui dashboard-pipeline.",
+  "author": {
+    "name": "cahya Putri",
+    "email": "cahyadekx@gmail.com"
+  },
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "AI Dashboard Generator",
+        "shortDescription": "MCP App dashboard analitik interaktif",
+        "longDescription": "MCP App dengan upload dataset, data profiling, pilihan visual tujuan/layout/tema, serta backend untuk menjalankan dashboard-pipeline dan menghasilkan HTML mandiri.",
+        "developerName": "cahya Putri",
+        "category": "Data & Analytics",
+        "capabilities": [
+          "Interactive",
+          "Files"
+        ],
+        "defaultPrompt": "Buka AI Dashboard Generator, unggah dataset di aplikasi, tinjau profil data, pilih tujuan, layout, dan tema, lalu generate dashboard HTML."
+      }
+    }
+  }
+}

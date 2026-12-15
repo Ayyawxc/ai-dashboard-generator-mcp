@@ -1,0 +1,7 @@
+.git
+node_modules
+mcp-app/node_modules
+mcp-app/dist
+work
+__pycache__
+*.pyc

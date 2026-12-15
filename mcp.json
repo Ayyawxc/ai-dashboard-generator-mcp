@@ -1,0 +1,15 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "ai-dashboard-generator": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["--experimental-strip-types", "${PLUGIN_ROOT}/mcp-app/main.ts"],
+      "cwd": "${PLUGIN_ROOT}",
+      "env": {
+        "PYTHON_BIN": "python3",
+        "PUBLIC_BASE_URL": "http://localhost:3001"
+      }
+    }
+  }
+}
