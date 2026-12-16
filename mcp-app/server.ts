@@ -324,7 +324,7 @@ export function createServer() {
       title: 'Profile uploaded dataset',
 
       description:
-        'App-only tool. Stores an uploaded CSV/XLSX/XLS and runs the original dashboard-pipeline collection/profiling stage only. Does not integrate or build a dashboard.',
+        'Chat-visible tool. Stores an uploaded CSV/XLSX/XLS and runs the original dashboard-pipeline collection/profiling stage. Returns a sessionId and real profiling results; it does not build until configuration is complete.',
 
       inputSchema: {
         filename: z.string().min(1),
@@ -334,7 +334,7 @@ export function createServer() {
       _meta: {
         ui: {
           resourceUri: RESOURCE_URI,
-          visibility: ['app']
+          visibility: ['model', 'app']
         }
       }
     },
@@ -374,7 +374,7 @@ export function createServer() {
       title: 'Generate interactive dashboard',
 
       description:
-        'App-only tool. Runs the bundled dashboard-pipeline only after all configuration fields have been explicitly selected.',
+        'Chat-visible tool. Runs the original bundled dashboard-pipeline only after the user explicitly selects focus, layout, and theme. Returns the generated HTML artifact and validation details.',
 
       inputSchema: {
         sessionId: z.string().uuid(),
@@ -404,7 +404,7 @@ export function createServer() {
       _meta: {
         ui: {
           resourceUri: RESOURCE_URI,
-          visibility: ['app']
+          visibility: ['model', 'app']
         }
       }
     },
