@@ -1,0 +1,55 @@
+/* Empat desain dashboard (Executive Overview, Analytics Explorer, Storytelling, Bento).
+   Executive memakai tema Lapang apa adanya, jadi tidak ada aturan khusus di sini.
+   Setiap desain mengubah variabel dan susunan saja; data dan angka tidak berubah.
+   data-desain dan data-theme (terang/gelap) selalu terpasang pada <html>. */
+
+/* ---------- Analytics Explorer: padat, biru muda, rel KPI di kiri ---------- */
+html[data-desain=explorer]{--gap:10px;--pad-page:12px 14px 14px;--pad-card:10px 12px 6px;--card-gap:4px;--pad-kpi:9px 16px;--row-min:140px;--r-lg:14px;--r-md:12px;
+  --bg:#e4eefa;--card-bg:rgba(255,255,255,.74);--card-border:1px solid rgba(255,255,255,.9);--shadow:0 1px 2px rgba(30,70,120,.06),0 6px 18px rgba(30,70,120,.07);
+  --text:#15253a;--text2:#566b85;--grid:rgba(40,90,150,.11);--axis:rgba(40,90,150,.32);--seg-bg:rgba(40,90,150,.09);--hover:rgba(40,90,150,.15);--th-bg:#f0f6fc;--chip-on:#fff}
+html[data-desain=explorer] body{background:linear-gradient(180deg,#e9f3fe 0%,#d9e8f8 100%) fixed}
+html[data-desain=explorer]{--kpi-size:25px}
+html[data-desain=explorer] table.matrix th,html[data-desain=explorer] table.matrix td{padding:4px 3px;font-size:11px}
+html[data-desain=explorer] .ttl h1{font-size:18px}
+html[data-desain=explorer] .ttl p{font-size:12px}
+html[data-desain=explorer] .c-head h2{font-size:13px}
+html[data-desain=explorer] .slicer label{margin-bottom:3px}
+html[data-desain=explorer][data-theme=dark]{--bg:#0b1626;--card-bg:rgba(20,36,58,.8);--card-border:1px solid rgba(120,170,230,.16);--shadow:none;
+  --text:#e6eefb;--text2:#93a6c0;--grid:rgba(150,190,240,.12);--axis:rgba(150,190,240,.32);--seg-bg:rgba(150,190,240,.14);--hover:rgba(150,190,240,.22);--th-bg:#14253d;--chip-on:#2a4163}
+html[data-desain=explorer][data-theme=dark] body{background:linear-gradient(180deg,#0e1c30 0%,#0a1322 100%) fixed}
+
+/* ---------- Storytelling: latar hijau kebiruan, kartu kaca terang, kartu sorotan ---------- */
+html[data-desain=story]{--gap:16px;--pad-page:22px 32px 24px;--pad-card:18px 22px 12px;--pad-kpi:14px 20px;--kpi-size:24px;--r-lg:22px;--r-md:18px;
+  --bg:#bcd9dd;--card-bg:rgba(255,255,255,.76);--card-border:1px solid rgba(255,255,255,.55);--shadow:0 8px 28px rgba(8,70,82,.14);
+  --text:#10282e;--text2:#4b6870;--grid:rgba(16,70,82,.10);--axis:rgba(16,70,82,.30);--seg-bg:rgba(255,255,255,.22);--hover:rgba(255,255,255,.32);--th-bg:#f1f8f8;--chip-on:#fff}
+html[data-desain=story] body{background:linear-gradient(165deg,#0e6877 0%,#3d98a3 26%,#a9d0d6 58%,#e3eff1 100%) fixed}
+html[data-desain=story] .card,html[data-desain=story] .kpi{-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+html[data-desain=story] .ttl h1,html[data-desain=story] .ttl p,html[data-desain=story] .slicer label,html[data-desain=story] .scope{color:#fff}
+html[data-desain=story] .ttl p,html[data-desain=story] .scope{opacity:.85}
+html[data-desain=story] .bar .seg,html[data-desain=story] .filters .seg,html[data-desain=story] .filters .pop summary,html[data-desain=story] .btn,html[data-desain=story] select,html[data-desain=story] .tabs{color:#fff}
+html[data-desain=story] .filters .chip,html[data-desain=story] .tabs .chip{color:#fff}
+html[data-desain=story] .filters .chip.on,html[data-desain=story] .tabs .chip.on{color:#0b4f5b}
+html[data-desain=story] .btn:hover,html[data-desain=story] select:hover{background:rgba(255,255,255,.32)}
+html[data-desain=story] select option{color:#1c1c1e;background:#fff}
+html[data-desain=story] .pop summary::after{color:rgba(255,255,255,.8)}
+html[data-desain=story][data-theme=dark]{--bg:#0c2a31;--card-bg:rgba(14,40,48,.78);--card-border:1px solid rgba(140,210,220,.14);--shadow:none;
+  --text:#e6f3f5;--text2:#9cc0c6;--grid:rgba(160,220,230,.12);--axis:rgba(160,220,230,.32);--th-bg:#10303a;--chip-on:#e6f3f5}
+html[data-desain=story][data-theme=dark] body{background:linear-gradient(165deg,#052f38 0%,#0b4a55 38%,#0f2a31 100%) fixed}
+html[data-desain=story][data-theme=dark] .filters .chip.on,html[data-desain=story][data-theme=dark] .tabs .chip.on{color:#0b2a31}
+
+/* ---------- Bento: kartu modular, angka besar, aksen limau ---------- */
+html[data-desain=bento]{--gap:16px;--pad-page:22px 28px 24px;--pad-card:20px 24px 14px;--pad-kpi:18px 20px;--kpi-size:34px;--r-lg:28px;--r-md:24px;
+  --bg:#ebebe7;--card-bg:#ffffff;--card-border:0 solid transparent;--shadow:none;
+  --text:#15160f;--text2:#6a6b60;--grid:rgba(0,0,0,.07);--axis:rgba(0,0,0,.28);--seg-bg:rgba(0,0,0,.06);--hover:rgba(0,0,0,.10);--th-bg:#fff;--chip-on:#fff}
+html[data-desain=bento] .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+html[data-desain=bento] .kpi{min-height:116px;justify-content:flex-end;gap:2px;position:relative;border-radius:var(--r-lg)}
+html[data-desain=bento] .k-v{order:1;letter-spacing:-.03em}
+html[data-desain=bento] .k-l{order:2;font-size:12.5px}
+html[data-desain=bento] .k-s{order:3}
+html[data-desain=bento] .kpi::after{content:'\2197';position:absolute;top:14px;right:16px;width:32px;height:32px;display:flex;align-items:center;justify-content:center;border:1px solid currentColor;border-radius:50%;opacity:.35;font-size:14px}
+html[data-desain=bento] .kpi.glass.active{background:#d8f23a;color:#12140a;box-shadow:none;outline:none}
+html[data-desain=bento] .kpi.glass.active .k-l,html[data-desain=bento] .kpi.glass.active .k-s{color:rgba(18,20,10,.68)}
+html[data-desain=bento] .c-head h2{font-size:15px;font-weight:650}
+html[data-desain=bento] .ttl h1{font-size:26px;letter-spacing:-.03em}
+html[data-desain=bento][data-theme=dark]{--bg:#0d0e0a;--card-bg:#1a1b15;--text:#f1f2ea;--text2:#9b9c90;--grid:rgba(255,255,255,.08);--axis:rgba(255,255,255,.28);--seg-bg:rgba(255,255,255,.10);--hover:rgba(255,255,255,.16);--th-bg:#1a1b15;--chip-on:#3a3b32}
+html[data-desain=bento][data-theme=dark] .kpi.glass.active{background:#cfe930;color:#12140a}

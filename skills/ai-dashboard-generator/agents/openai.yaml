@@ -1,0 +1,4 @@
+interface:
+  display_name: "AI Dashboard Generator"
+  short_description: "Dashboard analitik dari dataset"
+  default_prompt: "Analisis dataset yang saya unggah, tanyakan tujuan, layout, dan tema, lalu buat dashboard HTML interaktif."

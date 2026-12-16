@@ -1,0 +1,206 @@
+{
+ "collect": {
+  "sources": [
+   {
+    "path": "Sample - Superstore.csv",
+    "name": "superstore"
+   }
+  ]
+ },
+ "integrate": {
+  "fact": "superstore",
+  "primary_date": "Order Date",
+  "month_names": "en",
+  "derived": [
+   {
+    "type": "bins",
+    "name": "Profit Category",
+    "source": "Profit",
+    "rules": [
+     {
+      "op": ">",
+      "value": 100,
+      "label": "High Profit"
+     },
+     {
+      "op": ">",
+      "value": 0,
+      "label": "Medium Profit"
+     }
+    ],
+    "else": "Loss"
+   },
+   {
+    "type": "split",
+    "source": "Order ID",
+    "delimiter": "-",
+    "names": [
+     "Order Prefix",
+     "Order Year",
+     "Order Seq"
+    ]
+   }
+  ],
+  "summaries": [
+   {
+    "name": "sales_by_category_region",
+    "group": [
+     "Category",
+     "Region"
+    ],
+    "agg": {
+     "Sales": "sum"
+    }
+   }
+  ],
+  "acuan": "angka_acuan.csv",
+  "checks": [
+   {
+    "dimensi": "TOTAL",
+    "group": [],
+    "measure": "Sales"
+   },
+   {
+    "dimensi": "Category",
+    "group": [
+     "Category"
+    ],
+    "measure": "Sales"
+   },
+   {
+    "dimensi": "Region",
+    "group": [
+     "Region"
+    ],
+    "measure": "Sales"
+   },
+   {
+    "dimensi": "Consumer_by_Region",
+    "group": [
+     "Region"
+    ],
+    "measure": "Sales",
+    "where": {
+     "Segment": "Consumer"
+    }
+   },
+   {
+    "dimensi": "Year",
+    "group": [
+     "Year"
+    ],
+    "measure": "Sales"
+   },
+   {
+    "dimensi": "Year-Month",
+    "group": [
+     "Year-Month"
+    ],
+    "measure": "Sales"
+   },
+   {
+    "dimensi": "Sub-Category",
+    "group": [
+     "Sub-Category"
+    ],
+    "measure": "Sales"
+   },
+   {
+    "dimensi": "Profit_by_Product",
+    "group": [
+     "Category",
+     "Product Name"
+    ],
+    "measure": "Profit"
+   },
+   {
+    "dimensi": "Sales_by_MonthName",
+    "group": [
+     "Category",
+     "Month Name"
+    ],
+    "measure": "Sales"
+   }
+  ]
+ },
+ "dashboard": {
+  "title": "Dashboard Superstore",
+  "locale": "id",
+  "slicers": [
+   "Year",
+   "Region",
+   "Segment",
+   "Category"
+  ],
+  "charts": [
+   {
+    "id": "tren",
+    "type": "area",
+    "x": "Year-Month",
+    "size": "wide",
+    "title": "{m} per Year-Month"
+   },
+   {
+    "id": "hier",
+    "type": "bar",
+    "dims": [
+     "Category",
+     "Sub-Category"
+    ],
+    "size": "med",
+    "title": "{m} per {d}"
+   },
+   {
+    "id": "bulan",
+    "type": "column_group",
+    "x": "Category",
+    "series": "Month Name",
+    "orientation": "h",
+    "size": "med",
+    "title": "{m} per Category menurut Month Name"
+   },
+   {
+    "id": "matriks",
+    "type": "matrix",
+    "rows": "Region",
+    "cols": "Category",
+    "size": "med",
+    "title": "{m}: Region × Category"
+   },
+   {
+    "id": "top",
+    "type": "top",
+    "dim": "Product Name",
+    "measure": "Profit",
+    "n": 10,
+    "size": "med",
+    "title": "Profit: 10 Product Name teratas"
+   }
+  ],
+  "rls": {
+   "column": "Region",
+   "roles": [
+    "Central",
+    "East",
+    "South",
+    "West"
+   ]
+  },
+  "detail": {
+   "title": "Detail Category (drill-through)",
+   "columns": [
+    "Order ID",
+    "Order Date",
+    "Customer Name",
+    "Region",
+    "Category",
+    "Sub-Category",
+    "Product Name",
+    "Sales",
+    "Quantity",
+    "Discount",
+    "Profit"
+   ]
+  }
+ }
+}

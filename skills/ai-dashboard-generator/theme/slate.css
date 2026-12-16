@@ -1,0 +1,11 @@
+/* Tema Slate: abu kebiruan, sudut sedang, kartu bergaris, kartu KPI aktif terisi. Dimuat setelah glass.css. */
+:root{
+  --r-lg:12px;--r-md:10px;--shadow:none;--card-border:1px solid #cfd8e3;
+  --bg:#e8edf3;--surface:#ffffff;--card-bg:#ffffff;--th-bg:#ffffff;--text:#0f172a;--text2:#526077;
+  --grid:rgba(51,65,85,.11);--axis:rgba(51,65,85,.34);--seg-bg:rgba(51,65,85,.10);--hover:rgba(51,65,85,.16);
+}
+:root[data-theme=dark]{--bg:#0b1120;--surface:#131c2e;--card-bg:#131c2e;--th-bg:#131c2e;--card-border:1px solid #26334a;--text:#e2e8f0;--text2:#94a3b8;--grid:rgba(148,163,184,.13);--axis:rgba(148,163,184,.34);--seg-bg:rgba(148,163,184,.16);--hover:rgba(148,163,184,.24);--chip-on:#334155}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0b1120;--surface:#131c2e;--card-bg:#131c2e;--th-bg:#131c2e;--card-border:1px solid #26334a;--text:#e2e8f0;--text2:#94a3b8;--grid:rgba(148,163,184,.13);--axis:rgba(148,163,184,.34);--seg-bg:rgba(148,163,184,.16);--hover:rgba(148,163,184,.24);--chip-on:#334155}}
+.kpi.glass.active{background:#1e293b;color:#f8fafc;box-shadow:none}
+.kpi.glass.active .k-l,.kpi.glass.active .k-s{color:#cbd5e1}
+:root[data-theme=dark] .kpi.glass.active{background:#334155}

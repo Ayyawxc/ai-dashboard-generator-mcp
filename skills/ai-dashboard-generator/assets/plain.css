@@ -1,0 +1,19 @@
+/* Tema polos (cadangan bila skill dashboard-uiux-glass tidak dipasang). Palet: references/palette.md skill dataviz. */
+:root{
+  --font:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --bg:#f3f4f6;--surface:#ffffff;--text:#191919;--text2:#666666;--grid:#e8e8e8;--axis:#c9c9c9;
+  --card:#ffffff;--card-border:1px solid #e3e3e3;--shadow:0 1px 2px rgba(0,0,0,.04);
+  --r-lg:14px;--r-md:12px;--gap:12px;--seg-bg:#eceef1;--hover:#e2e5e9;--chip-on:#ffffff;--chip-shadow:0 1px 2px rgba(0,0,0,.12);
+  --th-bg:#ffffff;--stripe:#fafafa;--tip-bg:#191919;--tip-text:#ffffff;--tip-shadow:0 6px 20px rgba(0,0,0,.25);
+  --s1:#257de0;--s2:#f47230;--s3:#00b894;--s4:#f2a600;--s5:#ee7fac;--s6:#008a17;--s7:#6a4ce2;--s8:#ec4647;--neg:#ec4647;
+}
+:root[data-theme=dark]{
+  --bg:#0f1012;--surface:#191919;--text:#efefef;--text2:#9c9c9c;--grid:#2a2a2a;--axis:#444444;--card:#191919;--card-border:1px solid #2c2c2c;--shadow:none;
+  --seg-bg:#262626;--hover:#303030;--chip-on:#3a3a3a;--chip-shadow:none;--th-bg:#191919;--stripe:#1d1d1d;--tip-bg:#efefef;--tip-text:#191919;
+  --s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:#d28e05;--s5:#e24d8b;--s6:#0aac23;--s7:#9887ef;--s8:#eb6263;--neg:#eb6263;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){
+  --bg:#0f1012;--surface:#191919;--text:#efefef;--text2:#9c9c9c;--grid:#2a2a2a;--axis:#444444;--card:#191919;--card-border:1px solid #2c2c2c;--shadow:none;
+  --seg-bg:#262626;--hover:#303030;--chip-on:#3a3a3a;--chip-shadow:none;--th-bg:#191919;--stripe:#1d1d1d;--tip-bg:#efefef;--tip-text:#191919;
+  --s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:#d28e05;--s5:#e24d8b;--s6:#0aac23;--s7:#9887ef;--s8:#eb6263;--neg:#eb6263;}}
+.glass{background:var(--card);border:var(--card-border);box-shadow:var(--shadow)}

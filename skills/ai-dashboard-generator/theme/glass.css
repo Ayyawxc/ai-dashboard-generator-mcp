@@ -1,0 +1,72 @@
+/* dashboard-uiux-glass :: tema ala iOS: latar polos, kartu datar yang lapang, kaca hanya pada lapisan yang
+   benar-benar menumpuk di atas konten (laci detail, popover, tooltip). Tidak ada latar gradien, karena
+   gradien membuat dashboard terkesan generik dan tidak memberi apa pun untuk diburamkan. */
+:root{
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Inter","Segoe UI Variable","Segoe UI",system-ui,sans-serif;
+  /* jarak: token tunggal; ubah di sini untuk lebih rapat/lapang */
+  --gap:20px;--pad-page:24px 40px 28px;--pad-card:22px 28px 16px;--card-gap:14px;--pad-kpi:16px 22px;--pad-bar:0;--kpi-size:26px;--row-min:230px;
+  --r-lg:24px;--r-md:20px;
+  --bg:#f2f2f7;--surface:#ffffff;
+  --text:#1c1c1e;--text2:#6c6c70;--grid:rgba(60,60,67,.09);--axis:rgba(60,60,67,.30);
+  --card-bg:#ffffff;--card-border:0 solid transparent;
+  --shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(0,0,0,.04);
+  --seg-bg:rgba(118,118,128,.12);--hover:rgba(118,118,128,.16);
+  --chip-on:#ffffff;--chip-shadow:0 1px 3px rgba(0,0,0,.14),0 0 0 .5px rgba(0,0,0,.04);
+  --th-bg:#ffffff;--stripe:rgba(60,60,67,.035);
+  /* kaca: hanya untuk lapisan yang menumpuk */
+  --glass-bg:rgba(250,250,252,.62);--glass-edge:rgba(255,255,255,.7);--spec-hi:rgba(255,255,255,.9);--spec-lo:rgba(255,255,255,.2);--blur:24px;
+  --tip-bg:rgba(28,28,30,.86);--tip-text:#fff;--tip-shadow:0 10px 30px rgba(0,0,0,.25);
+  /* palet kategorikal tervalidasi (skill dataviz, references/palette.md) */
+  --s1:#257de0;--s2:#f47230;--s3:#00b894;--s4:#f2a600;--s5:#ee7fac;--s6:#008a17;--s7:#6a4ce2;--s8:#ec4647;--neg:#ec4647;
+}
+:root[data-theme=dark]{
+  --bg:#0d0d0f;--surface:#1c1c1e;--text:#f2f2f7;--text2:#9a9aa0;--grid:rgba(255,255,255,.08);--axis:rgba(255,255,255,.28);
+  --card-bg:#1c1c1e;--shadow:none;--seg-bg:rgba(118,118,128,.24);--hover:rgba(118,118,128,.30);--chip-on:#48484a;--chip-shadow:0 1px 3px rgba(0,0,0,.4);
+  --th-bg:#1c1c1e;--stripe:rgba(255,255,255,.035);
+  --glass-bg:rgba(44,44,46,.62);--glass-edge:rgba(255,255,255,.14);--spec-hi:rgba(255,255,255,.2);--spec-lo:rgba(255,255,255,.04);
+  --tip-bg:rgba(242,242,247,.92);--tip-text:#1c1c1e;--tip-shadow:0 10px 30px rgba(0,0,0,.5);
+  --s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:#d28e05;--s5:#e24d8b;--s6:#0aac23;--s7:#9887ef;--s8:#eb6263;--neg:#eb6263;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){
+  --bg:#0d0d0f;--surface:#1c1c1e;--text:#f2f2f7;--text2:#9a9aa0;--grid:rgba(255,255,255,.08);--axis:rgba(255,255,255,.28);
+  --card-bg:#1c1c1e;--shadow:none;--seg-bg:rgba(118,118,128,.24);--hover:rgba(118,118,128,.30);--chip-on:#48484a;--chip-shadow:0 1px 3px rgba(0,0,0,.4);
+  --th-bg:#1c1c1e;--stripe:rgba(255,255,255,.035);
+  --glass-bg:rgba(44,44,46,.62);--glass-edge:rgba(255,255,255,.14);--spec-hi:rgba(255,255,255,.2);--spec-lo:rgba(255,255,255,.04);
+  --tip-bg:rgba(242,242,247,.92);--tip-text:#1c1c1e;--tip-shadow:0 10px 30px rgba(0,0,0,.5);
+  --s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:#d28e05;--s5:#e24d8b;--s6:#0aac23;--s7:#9887ef;--s8:#eb6263;--neg:#eb6263;}}
+body{background:var(--bg)}
+
+/* permukaan datar: kartu dan KPI. Tanpa batas, bayangan sangat tipis. */
+.glass{background:var(--card-bg);border:var(--card-border);box-shadow:var(--shadow)}
+.bar.glass{background:transparent;box-shadow:none;border:0}          /* kepala halaman tanpa kotak */
+.ttl h1{font-size:24px;font-weight:700;letter-spacing:-.02em}
+.ttl p{font-size:13px;margin-top:3px}
+.filters{margin-top:2px}
+.slicer label{margin-left:6px;margin-bottom:6px}
+.kpi.glass{transition:transform .18s cubic-bezier(.2,.8,.2,1),box-shadow .18s}
+.kpi.glass:hover{transform:translateY(-1px)}
+.kpi.glass.active{outline:none;box-shadow:0 0 0 2px var(--s1),var(--shadow)}
+.c-head h2{font-size:15px;font-weight:650;letter-spacing:-.01em}
+
+/* kaca sungguhan: hanya lapisan yang menumpuk di atas konten */
+.drawer.glass,.poplist.glass,#tip{
+  background:linear-gradient(135deg,var(--spec-hi) -50%,transparent 36%),var(--glass-bg);
+  -webkit-backdrop-filter:blur(var(--blur)) saturate(1.7);backdrop-filter:blur(var(--blur)) saturate(1.7);
+  border:1px solid var(--glass-edge);
+  box-shadow:inset 0 1px 0 var(--spec-hi),inset 0 -1px 0 var(--spec-lo),0 18px 48px rgba(0,0,0,.18);
+}
+#tip{background:var(--tip-bg);box-shadow:var(--tip-shadow)}
+/* pembiasan nyata (Chromium saja): filter SVG pada laci detail; peramban lain memakai blur biasa */
+.refract .drawer.glass{-webkit-backdrop-filter:url(#lg-refract) blur(var(--blur)) saturate(1.7);backdrop-filter:url(#lg-refract) blur(var(--blur)) saturate(1.7)}
+
+/* cadangan aksesibilitas dan kompatibilitas */
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .drawer.glass,.poplist.glass{background:var(--card-bg)}
+}
+@media (prefers-reduced-transparency:reduce){
+  .drawer.glass,.poplist.glass,#tip{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--card-bg)}
+  #tip{background:var(--tip-bg)}
+}
+@media (prefers-contrast:more){
+  .drawer.glass,.poplist.glass{background:var(--card-bg);border-color:var(--axis);-webkit-backdrop-filter:none;backdrop-filter:none}
+}
