@@ -1,4 +1,3 @@
-
 import {
   registerAppResource,
   registerAppTool,
